@@ -13,7 +13,7 @@ description: >-
   before saying done, before a PR merges, or when they share review feedback.
   Chat tables always use the scan emoji from report-format.
 metadata:
-  version: "0.6.0"
+  version: "0.6.1"
 ---
 
 # Zero Clutter
@@ -142,6 +142,11 @@ Always read these; the mode guide adds what else to read.
 - Changes to existing UI that nobody asked for are suggestions, not fixes.
 - A fix that needs new copy, numbers or UI is fine as a proposal: mark it
   `(new, needs approval)`. Never put invented copy into the work itself.
+- **A person decides** final copy, anything legal or financial on screen,
+  the call on a blocking finding, merges and releases. Never waive a
+  blocker. If what you were given shows real customer data or a secret,
+  don't quote it: add a `⏳ Check` row saying to swap it for test data.
+  The team's note: [RISK.md](../../RISK.md).
 
 For a long `pr` review, hand the work to the `zero-clutter-reviewer` agent if
 the tool has agents, so the main thread stays short.

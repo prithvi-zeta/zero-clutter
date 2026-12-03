@@ -2,6 +2,26 @@
 
 Versions of the Zero Clutter system. Each skill also keeps its own changelog.
 
+## 0.6.1 — 2026-12-03
+
+- **Risk and who decides.** New team note, [RISK.md](RISK.md), linked from
+  the README: what risk we accept when an agent reviews design and copy,
+  and what always stays with a person (final copy, anything legal or
+  financial on screen, the call on a blocking finding, merges and
+  releases, first-use tests). Customer data, customer names and secrets
+  never go into a prompt.
+- SKILL.md now says the same: a person makes those calls, a blocker is
+  never waived, and real customer data or a secret in what was shared is
+  not quoted but raised as a Check row.
+- **Redaction check.** `scripts/check.py` now fails when any tracked file
+  holds a secret (API keys and tokens, private keys, Teams, Slack and
+  Discord webhooks, `password=`) or customer data (emails, phone numbers,
+  Luhn-valid card numbers, SSNs, long account numbers). Findings show file,
+  line and type with the value masked. Test data is allowed by
+  `scripts/redaction-allowlist.txt` (each entry with a reason) or by
+  `redaction: allow <reason>` on the line. Tests in
+  `scripts/test_redaction.py` run in CI. Owner: Rishi.
+
 ## 0.6.0 — 2026-11-26
 
 - **Design feedback from the 23 Nov run-through.** Every run asks four

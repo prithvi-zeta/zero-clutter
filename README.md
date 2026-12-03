@@ -76,6 +76,10 @@ Findings are numbered, so you can say "fix 1, decide 3". Say "details" for the f
 - Replace a first-use test with a real person
 - Decide taste for the approver
 
+## Who decides
+
+The agent drafts and flags. A person signs off final copy, anything legal or financial, the call on a blocking finding, merges and releases. Never paste customer data or secrets into a prompt. Read [RISK.md](RISK.md) before you use it on real work.
+
 ## CI
 
 Copy [the workflow](examples/ci/zero-clutter-gate.yml) into `.github/workflows/`. PRs fail if UI changed without a report, or a finding is blocking.

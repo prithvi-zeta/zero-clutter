@@ -9,7 +9,8 @@ Fails (exit 1) when:
     exist,
   - a log entry names a rule that doesn't exist, or a rule cites no entry,
   - a skill is missing its name or version, the manifests disagree on the
-    name or version, or a relative Markdown link doesn't resolve.
+    name or version, or a relative Markdown link doesn't resolve,
+  - a tracked file holds a secret or customer data (scripts/redaction.py).
 
 Python 3.9 or later, standard library only.
 """
@@ -138,6 +139,13 @@ for path in [ROOT / "README.md", *sorted((ROOT / "skills" / "zero-clutter").rglo
              *sorted((ROOT / "skills" / "zero-clutter").rglob("*.py"))]:
     if "\ufe0f" in path.read_text(encoding="utf-8"):
         errors.append(f"{path.relative_to(ROOT)}: uses an emoji that needs U+FE0F; pick one that's colour by default")
+
+# 8. No secrets or customer data in any tracked file (RISK.md). Findings are
+#    masked, so a secret never lands in the CI log.
+sys.path.insert(0, str(ROOT / "scripts"))
+from redaction import scan_repo
+
+errors += scan_repo(ROOT)
 
 if errors:
     print("Zero Clutter check failed:\n  " + "\n  ".join(errors))
