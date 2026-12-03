@@ -8,7 +8,8 @@ commit:
   - secrets: API keys and tokens (sk-, ghp_, xox, AKIA, Bearer), private key
     blocks, Teams, Slack and Discord webhook URLs, password=...
   - customer data: emails, phone numbers, card numbers that pass the Luhn
-    check, SSNs and long account numbers.
+    check, SSNs, Aadhaar numbers that pass the Verhoeff check, PANs and long
+    account numbers.
 
 Test data is allowed by scripts/redaction-allowlist.txt, one entry per line
 with a reason. A single line can be allowed with `redaction: allow <reason>`
@@ -43,6 +44,8 @@ FINDERS = [
     ("password", r"(?i)[\"'](?:password|passwd|pwd)[\"']\s*:\s*[\"']([^\"']{4,})[\"']", 1),
     ("email", r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}\b", 0),
     ("ssn", r"(?<![\d-])(?!000|666|9\d\d)\d{3}-(?!00)\d{2}-(?!0000)\d{4}(?![\d-])", 0),
+    ("aadhaar", r"(?<![\d-])(?<!\d )[2-9]\d{3}[ -]?\d{4}[ -]?\d{4}(?![ -]?\d)", 0),
+    ("pan", r"\b[A-Z]{3}[ABCFGHJLPT][A-Z]\d{4}[A-Z]\b", 0),
     ("card", r"(?<![\d-])\d(?:[ -]?\d){12,18}(?![\d-])", 0),
     ("phone", r"(?<![\w-])\+\d{1,3}[ .-]?\(?\d{2,5}\)?(?:[ .-]?\d{2,5}){2,3}(?![\w-])", 0),
     ("phone", r"(?<![\w-])\(?\d{3}\)?[ .-]\d{3}[ .-]\d{4}(?![\w-])", 0),
@@ -62,6 +65,30 @@ def luhn(digits: str) -> bool:
             n = n * 2 - 9 if n > 4 else n * 2
         total += n
     return total % 10 == 0
+
+
+# Verhoeff tables. Every Aadhaar number ends in this check digit, so most
+# 12-digit numbers that only look like one are not flagged.
+VERHOEFF_D = [
+    [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], [1, 2, 3, 4, 0, 6, 7, 8, 9, 5],
+    [2, 3, 4, 0, 1, 7, 8, 9, 5, 6], [3, 4, 0, 1, 2, 8, 9, 5, 6, 7],
+    [4, 0, 1, 2, 3, 9, 5, 6, 7, 8], [5, 9, 8, 7, 6, 0, 4, 3, 2, 1],
+    [6, 5, 9, 8, 7, 1, 0, 4, 3, 2], [7, 6, 5, 9, 8, 2, 1, 0, 4, 3],
+    [8, 7, 6, 5, 9, 3, 2, 1, 0, 4], [9, 8, 7, 6, 5, 4, 3, 2, 1, 0],
+]
+VERHOEFF_P = [
+    [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], [1, 5, 7, 6, 2, 8, 3, 0, 9, 4],
+    [5, 8, 0, 3, 7, 9, 6, 1, 4, 2], [8, 9, 1, 6, 0, 4, 3, 5, 2, 7],
+    [9, 4, 5, 3, 1, 2, 6, 8, 7, 0], [4, 2, 8, 6, 5, 7, 3, 9, 0, 1],
+    [2, 7, 9, 3, 8, 0, 6, 4, 1, 5], [7, 0, 4, 6, 9, 1, 3, 2, 5, 8],
+]
+
+
+def verhoeff(digits: str) -> bool:
+    check = 0
+    for i, ch in enumerate(reversed(digits)):
+        check = VERHOEFF_D[check][VERHOEFF_P[i % 8][int(ch)]]
+    return check == 0
 
 
 def mask(value: str) -> str:
@@ -122,6 +149,8 @@ def scan_text(text: str, rel: str, allowlist: list) -> list[str]:
                 value = m.group(group)
                 digits = re.sub(r"\D", "", value)
                 if kind == "card" and not (13 <= len(digits) <= 19 and luhn(digits)):
+                    continue
+                if kind == "aadhaar" and not verhoeff(digits):
                     continue
                 if kind == "phone" and not 10 <= len(digits) <= 15:
                     continue

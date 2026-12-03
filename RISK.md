@@ -33,7 +33,7 @@ An agent is a fast first reviewer, not the last one. We accept that:
 - **Customer names.** Call it "the client" or use the project's code name.
 - **Secrets.** Tokens, keys, passwords, webhook URLs. Not in a prompt, not in a log entry, not in a commit.
 
-**CI blocks these.** Every PR and push to main runs a redaction check over every file in the repo. It fails on API keys and tokens, private keys, Teams, Slack and Discord webhooks, `password=` values, emails, phone numbers, card numbers, SSNs and long account numbers. It shows the file, line and type, never the full value.
+**CI blocks these.** Every PR and push to main runs a redaction check over every file in the repo. It fails on API keys and tokens, private keys, Teams, Slack and Discord webhooks, `password=` values, emails, phone numbers, card numbers, SSNs, Aadhaar numbers, PANs and long account numbers. It shows the file, line and type, never the full value.
 
 **If it flags test data:**
 
@@ -43,7 +43,7 @@ An agent is a fast first reviewer, not the last one. We accept that:
 
 If it flags real data, remove it. If it was a secret, rotate it too: it's in the git history.
 
-Changes to the patterns ([redaction.py](scripts/redaction.py)) or the allowlist go through a PR, like any other rule. Owner of the redaction check: Rishi.
+Changes to the patterns ([redaction.py](scripts/redaction.py)) or the allowlist go through a PR, like any other rule. Owner of the redaction check: Prithvi Ravi.
 
 ## When something goes wrong
 

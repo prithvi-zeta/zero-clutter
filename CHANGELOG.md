@@ -2,6 +2,15 @@
 
 Versions of the Zero Clutter system. Each skill also keeps its own changelog.
 
+## 0.6.2 — 2026-12-03
+
+- **Redaction check covers Indian IDs.** It now also fails on Aadhaar
+  numbers (12 digits, spaced or not, that pass the Verhoeff check, so most
+  look-alike numbers aren't flagged) and PANs (five letters, four digits
+  and a letter, with a valid holder-type letter). RISK.md and the allowlist list the new types.
+- The redaction check and its allowlist are owned by Prithvi Ravi, not
+  Rishi as 0.6.1 said.
+
 ## 0.6.1 — 2026-12-03
 
 - **Risk and who decides.** New team note, [RISK.md](RISK.md), linked from
