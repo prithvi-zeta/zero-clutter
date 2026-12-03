@@ -2,7 +2,8 @@ name: Post release to Teams
 
 # Posts release-notes/<version>.md (or the CHANGELOG.md entry) to Teams
 # whenever a push to main bumps the version in .claude-plugin/plugin.json.
-# Run it by hand to resend a version.
+# A release note whose first line is `<!-- teams: skip -->` doesn't post on
+# push. Run it by hand to resend a version, or to send a skipped one.
 on:
   push:
     branches: [main]
@@ -33,8 +34,14 @@ jobs:
             | python3 -c 'import json, sys; print(json.load(sys.stdin)["version"])' 2>/dev/null || true)
           echo "version $was -> $now"
           if [ "$now" != "$was" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+          if head -n 1 "release-notes/$now.md" 2>/dev/null | grep -qx '<!-- teams: skip -->'; then
+            echo "release-notes/$now.md says teams: skip"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Post changelog to Teams
-        if: github.event_name == 'workflow_dispatch' || steps.bump.outputs.changed == 'true'
+        if: >-
+          github.event_name == 'workflow_dispatch' ||
+          (steps.bump.outputs.changed == 'true' && steps.bump.outputs.skip != 'true')
         env:
           TEAMS_WEBHOOK_URL: ${{ secrets.TEAMS_WEBHOOK_URL }}
           VERSION: ${{ inputs.version }}

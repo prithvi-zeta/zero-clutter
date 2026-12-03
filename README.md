@@ -87,6 +87,6 @@ Copy [the workflow](examples/ci/zero-clutter-gate.yml) into `.github/workflows/`
 ## Change Zero Clutter
 
 - Bump the version in `SKILL.md`, both plugin manifests and `gemini-extension.json`
-- Add a line to [CHANGELOG.md](CHANGELOG.md) and a `release-notes/<version>.md`
+- Add a line to [CHANGELOG.md](CHANGELOG.md) and a `release-notes/<version>.md`. Merging posts it to Teams; to skip that, make its first line `<!-- teams: skip -->`
 - Run `python3 scripts/check.py`
 - Open a PR. Never edit the principles' wording
