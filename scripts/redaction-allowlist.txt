@@ -1,0 +1,25 @@
+# Test data the redaction check allows. See scripts/redaction.py and RISK.md.
+#
+# One entry per line: <type> <regex>  # why it's allowed
+# The type is one of: account, api-key, card, email, password, phone,
+# private-key, ssn, token, webhook, or * for any. The regex must match the
+# whole value (or its digits, for numbers). Every entry needs a reason.
+# Change this file by PR, like any other rule. Owner: Rishi.
+
+email [^@\s]+@example\.(?:com|org|net)  # reserved for documentation (RFC 2606)
+email [^@\s]+@[\w.-]+\.(?:test|example|invalid|localhost)  # reserved test domains (RFC 2606)
+email noreply@anthropic\.com  # the co-author trailer agents add to commits
+phone (?:1)?\d{3}55501\d\d  # 555-0100 to 555-0199 are fictional numbers
+card 4242424242424242  # Stripe test Visa
+card 4000056655665556  # Stripe test Visa debit
+card 5555555555554444  # Stripe test Mastercard
+card 2223003122003222  # Stripe test Mastercard (2-series)
+card 5200828282828210  # Stripe test Mastercard debit
+card 378282246310005  # Stripe test American Express
+card 371449635398431  # Stripe test American Express
+card 6011111111111117  # Stripe test Discover
+card 3056930009020004  # Stripe test Diners Club
+card 3566002020360505  # Stripe test JCB
+card 4111111111111111  # common published test Visa
+* [<{$\[].*  # placeholders like <token>, {{secret}}, ${TOKEN}, [redacted]
+password (?i)(?:x+|\*+|•+|changeme|password|example|test|dummy)  # obviously fake passwords
