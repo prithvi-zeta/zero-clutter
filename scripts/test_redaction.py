@@ -48,6 +48,11 @@ MUST_FAIL = {
     "card": ["Card " + "4012 8888 " + "8888 1881"],
     "ssn": ["SSN " + "123-" + "45-" + "6789"],
     "account": ["Account " + "00123456" + "789012"],
+    "aadhaar": [
+        "Aadhaar " + "2345 " + "6789 " + "0124",
+        "uid=" + "2345" + "6789" + "0124",
+    ],
+    "pan": ["PAN " + "ABC" + "PE" + "1234F"],
 }
 
 MUST_PASS = [
@@ -58,11 +63,13 @@ MUST_PASS = [
     "pass" + "word=<password>",
     "pass" + "word=${DB_PASSWORD}",
     "The user enters their password: it never leaves the device.",
-    "Version 0.6.1, released 2026-12-03, entries F-025 to F-045.",
+    "Version 0.6.2, released 2026-12-03, entries F-025 to F-045.",
     "Card ending •••• 1881, account ending 9012.",
     "Get $100 and earn 3% APY on every dollar.",
     "https://github.com/prithvi-zeta/zero-clutter",
     "Card " + "4012 8888 " + "8888 1881" + "  redaction: allow published Visa test number",
+    "Ref " + "2345 " + "6789 " + "0123",
+    "Code " + "ABC" + "DE" + "1234F",
 ]
 
 
@@ -84,6 +91,14 @@ class MustFail(unittest.TestCase):
         found = scan(line)
         self.assertEqual(len(found), 1)
         self.assertIn("needs a reason", found[0])
+
+    def test_number_that_fails_verhoeff_is_not_aadhaar(self):
+        found = scan("Ref " + "2345 " + "6789 " + "0123")
+        self.assertFalse(any(": aadhaar " in f for f in found), found)
+
+    def test_part_of_a_longer_number_is_not_aadhaar(self):
+        found = scan("Test card " + "4242 4242 " + "4242 4242")
+        self.assertFalse(any(": aadhaar " in f for f in found), found)
 
     def test_card_that_fails_luhn_is_not_a_card(self):
         found = scan("Ref " + "4012 8888 " + "8888 1882")

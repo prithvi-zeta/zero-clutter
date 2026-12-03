@@ -1,10 +1,10 @@
 # Test data the redaction check allows. See scripts/redaction.py and RISK.md.
 #
 # One entry per line: <type> <regex>  # why it's allowed
-# The type is one of: account, api-key, card, email, password, phone,
-# private-key, ssn, token, webhook, or * for any. The regex must match the
+# The type is one of: aadhaar, account, api-key, card, email, pan, password,
+# phone, private-key, ssn, token, webhook, or * for any. The regex must match the
 # whole value (or its digits, for numbers). Every entry needs a reason.
-# Change this file by PR, like any other rule. Owner: Rishi.
+# Change this file by PR, like any other rule. Owner: Prithvi Ravi.
 
 email [^@\s]+@example\.(?:com|org|net)  # reserved for documentation (RFC 2606)
 email [^@\s]+@[\w.-]+\.(?:test|example|invalid|localhost)  # reserved test domains (RFC 2606)
