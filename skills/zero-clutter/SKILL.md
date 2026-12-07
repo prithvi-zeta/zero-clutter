@@ -13,7 +13,7 @@ description: >-
   before saying done, before a PR merges, or when they share review feedback.
   Chat tables always use the scan emoji from report-format.
 metadata:
-  version: "0.6.2"
+  version: "0.7.0"
 ---
 
 # Zero Clutter
@@ -96,11 +96,15 @@ Always read these; the mode guide adds what else to read.
   - errors wait until the user leaves the field, and fields fill what they can (HR-22, HR-23);
   - lists are in the order people expect, and one-off flows end on their result (HR-25);
   - copy is punctuated: no two statements run together (HR-26);
+  - the word the user acts on stands out; no block of same-colour text (HR-33);
+  - no word hangs alone on a last line, and no headline wraps past three lines (HR-34);
   - each screen's theme and art style match the screens next to it (HR-27);
   - a pick (amount chips, a source) sits in its own labelled, card-like section (HR-28);
   - a CTA says what happens next, not "Proceed" (HR-30);
   - text is there from the first frame, and one thing moves (HR-09);
-  - every step that waits on the server has a looping wait state (HR-29).
+  - every step that waits on the server has a looping wait state, and a
+    long or multi-step wait lists its steps with a spinner then a tick (HR-29);
+  - money that can't come back says so on the confirm step, for a new recipient (HR-36).
   Gestures (HR-24) only when the screen has one, else `n/a`. For a feature
   that depends on what the user has (debit card, bank, both), list every
   combination; each with no screen is a `⏳ Check` (HR-21).
@@ -108,7 +112,9 @@ Always read these; the mode guide adds what else to read.
   Read it in order as someone who only knows what each screen shows. For
   each CTA, is the next screen what it promised (a "Download" button never
   leads to a form) (HR-18)? Does every screen still name why the user came,
-  such as the $50 waiting for them (HR-31)? If the flow has a spec, are
+  such as the $50 waiting for them (HR-31)? Does the screen after each
+  submit say the step is done, or does it feel like an ad randomly thrown
+  in the middle (HR-32)? If the flow has a spec, are
   there R-rows for it, linked docs and comments included (HR-01), and is
   every button word for word (HR-04)?
 - **Read the copy as the user (HR-16), every time copy is on screen**, in

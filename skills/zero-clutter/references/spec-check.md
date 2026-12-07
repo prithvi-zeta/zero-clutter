@@ -30,12 +30,18 @@ negative feedback later.
    propose an option that meets both. Common ones:
    - multi-column layouts (HIER-04)
    - small type on anything except the terms and conditions (HIER-11)
-   - more than one statement per screen (CLUT-01)
+   - more than one statement per screen (CLUT-01); when the spec's lines
+     crowd one screen, propose splitting them across screens and keep every
+     line (HR-06)
    - asking for something the product could fill in (DEF-*)
    - a choice the user has to calculate or compare (CHOICE-*)
    - a cost or delay first shown after commit (SCI-02)
 6. **List taste calls.** Anything where the approver's preference decides it
    (layout options, which variant is the default). Never guess his taste; ask.
+6a. **Push back on rare, costly flows (HR-35).** For each edge-case flow,
+   write how often it will happen and the user's workaround. Under about
+   10% with a workaround: a question recommending it isn't built for MVP.
+   Push back even when the approver asked for the flow.
 7. **Write questions for the approver.** Short, one decision each, with the
    options and your recommendation. Mark blockers (work can't start without
    the answer). Give a working assumption for each non-blocker.

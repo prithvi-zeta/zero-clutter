@@ -52,10 +52,15 @@ copy or features. If something seems missing, ask.
 
 ### HR-06 · One thing per screen
 **Rule:** A story, pitch or onboarding screen says one thing: one statement
-under one visual. Supporting lines move to their own screen or go.
+under one visual. Supporting lines move to their own screen or go. When the
+spec's lines crowd one screen, propose splitting them across screens (for
+example "Account created, $50 credited", then "Welcome to Ryze", then the
+pitch) and keep every line; never drop a spec line to make room.
 **Check:** count statements per screen in the screenshot; more than one is
-an `issue` unless the spec asks for it (then a `question` for the approver).
-**Gate:** G2. **Items:** CLUT-01, PROG-01, WORD-01. **From:** D-003.
+an `issue` unless the spec asks for it (then a `question` for the approver,
+with a split as the proposal). A spec line missing from the screen to cut
+clutter is an `issue`.
+**Gate:** G1, G2. **Items:** CLUT-01, PROG-01, WORD-01. **From:** D-003, F-051.
 
 ### HR-07 · Spacing and patterns come from existing screens
 **Rule:** Padding, gaps, header spacing, list rows and transitions reuse the
@@ -254,10 +259,12 @@ repeat prompt, is an `issue`. **Gate:** G2, G3. **Items:** DEF-03, ZCL-11. **Fro
 ### HR-26 · Copy is punctuated
 **Rule:** Two statements are never run together. Each sentence ends with a
 full stop, and two short statements in one line take a comma or a full
-stop between them ("Account created, card ready").
+stop between them ("Account created, card ready"). The word after a comma
+starts lowercase.
 **Check:** read every line on screen; two statements with no full stop or
-comma between them is a minor `issue`, flagged in the copy read too.
-**Gate:** G2, G3. **Items:** WORD-02. **From:** F-025, F-026.
+comma between them, or a capital straight after a comma, is a minor
+`issue`, flagged in the copy read too.
+**Gate:** G2, G3. **Items:** WORD-02. **From:** F-025, F-026, F-054.
 
 ### HR-27 · One theme and one art style
 **Rule:** Every screen in a flow, and across the app, uses the same theme
@@ -268,7 +275,7 @@ if it doesn't match the screens around it.
 A screen that differs from its neighbours with no reason in the spec is a
 major `issue`; a theme change waiting on a brand decision is a `⏳ Check`
 naming who decides. **Gate:** G2. **Items:** CONS-01, CONS-02, SENSE-13.
-**From:** F-027, F-028.
+**From:** F-027, F-028, F-050.
 
 ### HR-28 · A pick looks like a field
 **Rule:** Something the user has to pick (amount chips, a source account)
@@ -285,21 +292,26 @@ outside a card-like section, is a major `issue`.
 match, a payment) has a wait state: a looping animation that holds for the
 longest wait (up to about 10s), with the CTA shown the moment the check is
 done. The wait is never a frozen screen or a disabled button with no
-reason.
+reason. A wait longer than about 10s, or one with several steps behind it
+(account set-up), shows the steps as a list: each has a spinner that turns
+into a tick when it's done ("Verifying identity", "Creating account",
+"Creating card", "Crediting $50").
 **Check:** for each step that calls the server, find its wait state. A
 still mock with no wait state is a `⏳ Check`; a build that freezes or shows
-the CTA before it's ready is a major `issue`.
-**Gate:** G1, G2, G3. **Items:** FB-03, SCI-03. **From:** F-031.
+the CTA before it's ready is a major `issue`; a long or multi-step wait
+shown as a single loop is a major `issue`.
+**Gate:** G1, G2, G3. **Items:** FB-03, SCI-03. **From:** F-031, F-047.
 
 ### HR-30 · The button says what happens next
 **Rule:** A CTA names what happens when it's tapped, with the place and the
-person when they are known: "Link Dustin's bank account", not "Proceed".
-Use the first name only. A trust line ("Secured by Plaid") doesn't replace
+person when they are known: "Link Dustin's bank account to claim", not
+"Proceed". Use the first name only, and the shortest wording that still
+says it. A trust line ("Secured by Plaid") doesn't replace
 this; it can be the button's second line or sit just above it.
 **Check:** a CTA reading "Proceed", "Continue", "Next" or "Submit" when the
 next step is known is a major `issue`; a full name where the first name
 fits is minor. **Gate:** G2, G3. **Items:** ZCL-04, WORD-02.
-**From:** F-033.
+**From:** F-033, F-054.
 
 ### HR-31 · A flow keeps its story
 **Rule:** A flow that starts from a promise ("$50 is waiting for you") names
@@ -310,3 +322,59 @@ can't link to why they came.
 in their words. A screen that drops the promise is a `💡 Suggest`; a
 generic form or step that doesn't follow from the last screen is a major
 `issue`. **Gate:** G1, G2. **Items:** SCI-06, PROG-01. **From:** F-035.
+
+### HR-32 · Close the last step before the next pitch
+**Rule:** When the user finishes a step (KYC, sign-up, linking a bank), the
+next screen tells them it's done ("Account created, $50 credited") before
+any pitch or marketing screen. In the approver's words: "something has to
+tell me I finished my registration flow. Otherwise, it feels like an ad
+that's randomly thrown in the middle."
+**Check:** for each submit in the flow, read the screen after it as the
+user: does it say what just finished? A pitch or a generic screen straight
+after a submit is a major `issue`, worded as: "Feels like an ad randomly
+thrown in the middle: nothing says <the step> is done."
+**Gate:** G1, G2. **Items:** SCI-06, PROG-01, SENSE-02. **From:** F-046.
+
+### HR-33 · Highlight what to read and do
+**Rule:** On a screen that tells the user what to do, the word they act on
+(a name, an amount, the place) stands out from the rest of the line by
+colour or weight ("Link **Dustin's** bank account to claim"). A screen is
+never a block of same-colour text with nothing highlighted: the user has
+to see in one scan what to read and what to do.
+**Check:** in the screenshot, find the word the user acts on and say how
+it stands out. Nothing highlighted on an instruction or pitch screen, or
+several lines of text all in one colour and weight, is a major `issue`.
+**Gate:** G2. **Items:** HIER-01, HIER-02, ZCL-02. **From:** F-048.
+
+### HR-34 · Text sits well
+**Rule:** No headline or paragraph ends with one word alone on its last
+line. A headline sized so big it wraps past three lines is too big. Fix
+both by cutting or changing words, or by breaking the line somewhere else,
+never by making the type small (HR-15).
+**Check:** on the still, look at the last line of every headline and
+paragraph; a single word on it is a minor `issue`. A headline of more than
+three lines is a minor `issue`.
+**Gate:** G2, G3. **Items:** HIER-02, WORD-01. **From:** F-049.
+
+### HR-35 · Push back on rare, costly flows
+**Rule:** Not every edge case gets built. A flow that is rare and costly
+to build is pushed back to the approver as "don't build for MVP", unless
+it will happen more than about 10% of the time or would bring a big
+operational headache with no workaround. Thinking it through is fine;
+building it needs that bar.
+**Check:** in G1, for each edge-case flow, write how often it will happen
+and whether the user has a workaround (for example "open the claim link
+again"). Under about 10% with a workaround is a `🤔 Decide` row
+recommending it isn't built for now.
+**Gate:** G1. **Items:** PROC-04, CLUT-01. **From:** F-052.
+
+### HR-36 · Say when money can't come back
+**Rule:** The confirm step of a money move that can't be undone (send to a
+phone number, email or account) says so in a short note ("Once sent, this
+can't be undone"). Show it for a recipient the user hasn't paid before;
+skip it when they pick someone from their transfer history.
+**Check:** on each confirm step for money leaving the account, find the
+note. Missing for a new recipient is a major `issue`; shown again for a
+repeat recipient is a minor `issue`. The wording is a fact for product or
+legal to confirm (`⏳ Check`).
+**Gate:** G1, G2. **Items:** CHOICE-04, SCI-02. **From:** F-053.

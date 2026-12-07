@@ -2,6 +2,25 @@
 
 Versions of the Zero Clutter system. Each skill also keeps its own changelog.
 
+## 0.7.0 — 2026-12-07
+
+- **Five new house rules** from Bhavin's CPD prio check-in, 27 Nov 2026
+  (F-046 to F-054):
+  - HR-32: the screen after a submit says the step is done before any
+    pitch. Flagged in his words: it "feels like an ad that's randomly
+    thrown in the middle".
+  - HR-33: the word the user acts on is highlighted; no block of
+    same-colour text.
+  - HR-34: no word hangs alone on a last line; no headline past three lines.
+  - HR-35: rare, costly flows are pushed back as "don't build for MVP"
+    (under about 10% with a workaround). Also step 6a in spec mode.
+  - HR-36: the confirm step for money that can't come back says so, for
+    a new recipient only.
+- **Sharpened:** HR-06 (split crowded spec copy across screens, never drop
+  a line), HR-26 (lowercase after a comma), HR-29 (long or multi-step
+  waits list their steps, spinner then tick), HR-30 (shortest CTA, "Link
+  Dustin's bank account to claim"). HR-27 now also cites F-050.
+
 ## 0.6.2 — 2026-12-03
 
 - **Redaction check covers Indian IDs.** It now also fails on Aadhaar
