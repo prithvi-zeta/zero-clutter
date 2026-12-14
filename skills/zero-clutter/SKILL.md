@@ -13,7 +13,7 @@ description: >-
   before saying done, before a PR merges, or when they share review feedback.
   Chat tables always use the scan emoji from report-format.
 metadata:
-  version: "0.7.0"
+  version: "0.8.0"
 ---
 
 # Zero Clutter
@@ -104,7 +104,11 @@ Always read these; the mode guide adds what else to read.
   - text is there from the first frame, and one thing moves (HR-09);
   - every step that waits on the server has a looping wait state, and a
     long or multi-step wait lists its steps with a spinner then a tick (HR-29);
-  - money that can't come back says so on the confirm step, for a new recipient (HR-36).
+  - money that can't come back says so on the confirm step, for a new recipient (HR-36);
+  - controls the user taps to decide sit in the middle or lower part, not the top (HR-37);
+  - no hyphen used as a separator in buttons, titles or headings (HR-26);
+  - a line built from a live value still reads well at $0, $1 and a large amount (HR-38);
+  - suggested copy includes one option with personality (HR-16).
   Gestures (HR-24) only when the screen has one, else `n/a`. For a feature
   that depends on what the user has (debit card, bank, both), list every
   combination; each with no screen is a `⏳ Check` (HR-21).
