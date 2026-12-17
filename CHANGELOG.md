@@ -2,6 +2,31 @@
 
 Versions of the Zero Clutter system. Each skill also keeps its own changelog.
 
+## 0.8.0 — 2026-12-14
+
+- **Two new house rules** from Bhavin's Withdraw redesign review, 13 Dec
+  2026 (F-055 to F-064):
+  - HR-37: controls the user taps to decide sit within thumb reach, in the
+    middle or lower part of the screen, not the top.
+  - HR-38: a static line beats one built from live values ("$5,791.62
+    still earning…"), which reads oddly at $0 or $1.
+- **Sharpened:** HR-07 (no large empty band between the hero and the
+  controls), HR-16 (every set of copy options includes one with
+  personality, like "$56 on its way to SoFi"; a supporting line sits with
+  the action it argues for), HR-21 (show the "none" and "only one" states
+  before the full list), HR-26 (no hyphen as a separator in buttons,
+  titles or headings), HR-30 (the secondary button names its good
+  outcome, "Keep in Ryze", not "Cancel").
+- F-063 and F-064 (Change always opens the sheet; redesign the sheet) are
+  logged as design tasks for the flow, with no shared rule.
+- **One more rule** from Bhavin's Teams call, 14 Dec 2026 (F-065):
+  - HR-39: push notifications read like headlines. The title is the
+    sender ("Acme Corp"); the body leads with the amount, then what
+    happened, then at most one detail ("$10,000 paid early · Rest on Dec
+    16"). No you, your, from or full sentences. Reviews show a push table
+    (title, body, two shorter trims, what each drops) and the PM picks.
+  - Email, also in his note, is still open.
+
 ## 0.7.0 — 2026-12-07
 
 - **Five new house rules** from Bhavin's CPD prio check-in, 27 Nov 2026

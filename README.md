@@ -50,6 +50,7 @@ Say `zero-clutter` with what you have:
 - **`zero-clutter pr`**: full review before merge (G4)
 - **`zero-clutter first-use`**: a test for someone new (G5)
 - **Copy**: says what a first-time user will understand, with options
+- **Push notifications**: rewrites each push as a title (the sender) and a body (amount first), offers shorter options in a table, and the PM picks
 - **Feedback**: logs it and adds a rule so it can't happen twice
 
 ## The answer

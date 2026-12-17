@@ -74,8 +74,10 @@ after this one; check each chevron and icon is centred on its text line;
 compare transitions side by side with the reference. Then look at the gaps
 by eye: where a heavy icon next to a light one, or a number next to an icon,
 makes equal gaps look unequal (a tab bar), it's a minor `issue`; fix it
-optically, not by the numbers.
-**Gate:** G2, G3. **Items:** CONS-01, CONS-02, HIER-08. **From:** D-004, D-005, D-006, F-019, F-020, F-032.
+optically, not by the numbers. A large empty band between the hero and
+the controls (content spread to fill the screen) is a minor `issue`: pull
+the content up so the gap is no bigger than it needs to be.
+**Gate:** G2, G3. **Items:** CONS-01, CONS-02, HIER-08. **From:** D-004, D-005, D-006, F-019, F-020, F-032, F-055.
 
 ### HR-08 · Sharp at every size
 **Rule:** Icons and illustrations are vectors, or raster art at least the
@@ -155,15 +157,22 @@ that matters) or `🙂 Clear`, reading each line with the rest of the screen: a
 line that answers another line's question is Clear, and whether a promise
 is true is a Check, not a confusion. Every open question that matters gets at most two options
 of full copy, marked `(new, needs approval)`, with a pick and why; prefer
-options that keep the spec's title and CTA. A promise an option makes
+options that keep the spec's title and CTA. Whenever copy is suggested,
+one of the options has personality: warm, specific, about the user's
+money and where it's going ("$56 on its way to SoFi", "Keep in Ryze"),
+not a flat system label ("Transfer initiated"). A supporting line reads
+as a complete thought next to what it supports, and sits with the action
+it argues for (the 3% APY line under "Keep in Ryze", not alone on the
+success screen). A promise an option makes
 ("withdraw anytime") is a fact for product to confirm, and a rate or APY on
 screen is a fact for legal to confirm. A section or list's name fits
 everything it will hold ("To do", not "Set up your account" for a list that
 will grow past setup). The work's copy is not changed until the approver picks.
 **Check:** the answer has a copy read table quoting every line that carries
 meaning with a Confusing or Clear verdict, and a Decide row with options for
-each Confusing line.
-**Gate:** G1, G2, G3, G4. **Items:** WORD-02, WORD-03, ZCL-05. **From:** D-016, F-023, F-024.
+each Confusing line. Suggested copy with no option that has personality is
+a minor `issue` in the review itself.
+**Gate:** G1, G2, G3, G4. **Items:** WORD-02, WORD-03, ZCL-05. **From:** D-016, F-023, F-024, F-060, F-061.
 
 ### HR-17 · Any repeat is a finding, tappable or not, approved or not
 **Rule:** A phrase or value shown twice on one screen state is a repeat,
@@ -225,7 +234,9 @@ a screen. For add money or withdraw with a debit card or a bank account:
 neither, debit only, bank only, both, and more than one card or account.
 **Check:** list the combinations from the feature's inputs and match each to
 a mock or state. Each one with no screen is `pending`, named in the Where
-cell. **Gate:** G1, G2. **Items:** PROC-04. **From:** F-011.
+cell. A review that only shows the full case (five destinations) is not
+done: the "none" and "only one" states are shown before it, since they
+are the likeliest. **Gate:** G1, G2. **Items:** PROC-04. **From:** F-011, F-058.
 
 ### HR-22 · Errors wait until the user is done
 **Rule:** A field shows an error only when the user leaves it or submits,
@@ -260,11 +271,15 @@ repeat prompt, is an `issue`. **Gate:** G2, G3. **Items:** DEF-03, ZCL-11. **Fro
 **Rule:** Two statements are never run together. Each sentence ends with a
 full stop, and two short statements in one line take a comma or a full
 stop between them ("Account created, card ready"). The word after a comma
-starts lowercase.
+starts lowercase. A hyphen is never a separator in UI copy ("Cancel -
+Earn 3% APY", "Instant Transfer - $0.98 fee"); a dot is better but still
+second best. Split with layout instead: a second line, a badge or a
+lighter meta line.
 **Check:** read every line on screen; two statements with no full stop or
 comma between them, or a capital straight after a comma, is a minor
-`issue`, flagged in the copy read too.
-**Gate:** G2, G3. **Items:** WORD-02. **From:** F-025, F-026, F-054.
+`issue`, flagged in the copy read too. A hyphen joining two ideas in a
+button, title or section heading is a minor `issue`.
+**Gate:** G2, G3. **Items:** WORD-02. **From:** F-025, F-026, F-054, F-056, F-059.
 
 ### HR-27 · One theme and one art style
 **Rule:** Every screen in a flow, and across the app, uses the same theme
@@ -307,11 +322,17 @@ shown as a single loop is a major `issue`.
 person when they are known: "Link Dustin's bank account to claim", not
 "Proceed". Use the first name only, and the shortest wording that still
 says it. A trust line ("Secured by Plaid") doesn't replace
-this; it can be the button's second line or sit just above it.
+this; it can be the button's second line or sit just above it. The
+secondary button follows the same rule: it names the good outcome of
+choosing it ("Keep in Ryze"), not "Cancel", and its reason goes on its
+own line under it ("Every dollar in Ryze earns 3% APY"), never joined to
+the label.
 **Check:** a CTA reading "Proceed", "Continue", "Next" or "Submit" when the
 next step is known is a major `issue`; a full name where the first name
-fits is minor. **Gate:** G2, G3. **Items:** ZCL-04, WORD-02.
-**From:** F-033, F-054.
+fits is minor. A secondary "Cancel" that leaves the user somewhere
+better than cancelled (money kept earning) is a minor `issue`.
+**Gate:** G2, G3. **Items:** ZCL-04, WORD-02.
+**From:** F-033, F-054, F-056, F-061.
 
 ### HR-31 · A flow keeps its story
 **Rule:** A flow that starts from a promise ("$50 is waiting for you") names
@@ -378,3 +399,58 @@ note. Missing for a new recipient is a major `issue`; shown again for a
 repeat recipient is a minor `issue`. The wording is a fact for product or
 legal to confirm (`⏳ Check`).
 **Gate:** G1, G2. **Items:** CHOICE-04, SCI-02. **From:** F-053.
+
+### HR-37 · Controls sit within thumb reach
+**Rule:** Anything the user taps to decide (a picker, a "Change" link, a
+toggle, the destination) sits in the middle or lower part of the screen,
+where a thumb reaches it one-handed. The top of the screen is for the title
+and what the user reads, not for the control they need.
+**Check:** on the screenshot, split the screen into thirds. A control the
+user has to tap to finish the flow that sits in the top third is an
+`issue`; back and close buttons are exempt.
+**Gate:** G2, G3. **Items:** MENT-02, ZCL-02. **From:** F-057.
+
+### HR-38 · Static copy beats copy built from live values
+**Rule:** Prefer a fixed line ("Every dollar in Ryze earns 3% APY") over
+one built from the user's own numbers ("$5,791.62 still earning 3% APY").
+A line built from a live value reads oddly at the edges ($0, $1, a very
+large amount) and each edge is a case to design. Creative is welcome;
+the static line wins unless the live value is the point of the screen.
+**Check:** for each line that inserts a live value, write how it reads at
+$0, $1 and a large amount. Any that reads oddly is a `🤔 Decide` row
+recommending the static line.
+**Gate:** G1, G2. **Items:** WORD-02, PROC-04. **From:** F-062.
+
+### HR-39 · Push notifications read like headlines
+**Rule:** Push notifications only. The title is the sender or merchant
+alone (Acme Corp, Venmo, Check deposit). The body leads with the amount,
+then what happened, then at most one detail or action after a ` · `
+("$10,000 paid early · Rest on Dec 16"). Drop function words (you, your,
+it, a, the, is, was, from, to) unless the line breaks without them. No
+full sentences, no full stops, no ".00". A fee that is shown says "fee".
+In-app screens keep normal copy. Email is not covered yet (open from F-065).
+**Trim, then let the PM pick:** for every part after the amount, ask what
+the user loses if it goes. A part they learn on tap, or an action the tap
+already does ("See why", "Tap for details"), is a trim candidate. Never
+trim in the work: offer up to two trimmed lines per push, as full copy
+marked `(new, needs approval)`, with what each drops and a pick. The PM
+decides. A trim that hides a fee or a cap, or turns an estimate into a
+promise, gets a `⏳ Check` for product or legal. A push already at amount
+plus event gets `—`, not a forced trim.
+Never trim the part that says the amount is partial ("Rest on Dec 16"):
+without it the user thinks money is missing. Say the rest by date, not by
+a second amount ("Rest on Dec 16", not "$2,500 more Dec 16").
+**Approved examples** (title / body):
+"Acme Corp / $1,250 paid early" · "Acme Corp / $10,000 paid early · Rest on
+Dec 16" · "Venmo / $480 arrives Dec 16 · Get it now" · "Venmo / $12,500
+arrives Dec 16 · Get $10,000 now" · "Check deposit / $275 credited · Rest
+Dec 18" · "Check deposit / $600 not accepted" · "Ryze balance / -$41.20,
+check returned". Dropping the fee from a push still needs legal to confirm.
+**Check:** for each push, the title names only the sender, the body
+starts with the amount, and no word can go without breaking the line.
+A conversational push ("Your check is approved / $180.00 was credited to
+your account.") is a major `issue`; a single extra word is minor. The
+answer shows pushes in the push table in
+[report-format](report-format.md): title one line, body up to 4 lines.
+
+**Gate:** G1, G2. **Items:** WORD-06, SURF-01. **From:** F-065.
