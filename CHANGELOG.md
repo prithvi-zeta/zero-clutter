@@ -19,6 +19,13 @@ Versions of the Zero Clutter system. Each skill also keeps its own changelog.
   outcome, "Keep in Ryze", not "Cancel").
 - F-063 and F-064 (Change always opens the sheet; redesign the sheet) are
   logged as design tasks for the flow, with no shared rule.
+- **One more rule** from Bhavin's Teams call, 14 Dec 2026 (F-065):
+  - HR-39: push notifications read like headlines. The title is the
+    sender ("Acme Corp"); the body leads with the amount, then what
+    happened, then at most one detail ("$10,000 paid early · Rest on Dec
+    16"). No you, your, from or full sentences. Reviews show a push table
+    (title, body, two shorter trims, what each drops) and the PM picks.
+  - Email, also in his note, is still open.
 
 ## 0.7.0 — 2026-12-07
 

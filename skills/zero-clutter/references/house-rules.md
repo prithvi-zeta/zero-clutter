@@ -420,3 +420,37 @@ the static line wins unless the live value is the point of the screen.
 $0, $1 and a large amount. Any that reads oddly is a `🤔 Decide` row
 recommending the static line.
 **Gate:** G1, G2. **Items:** WORD-02, PROC-04. **From:** F-062.
+
+### HR-39 · Push notifications read like headlines
+**Rule:** Push notifications only. The title is the sender or merchant
+alone (Acme Corp, Venmo, Check deposit). The body leads with the amount,
+then what happened, then at most one detail or action after a ` · `
+("$10,000 paid early · Rest on Dec 16"). Drop function words (you, your,
+it, a, the, is, was, from, to) unless the line breaks without them. No
+full sentences, no full stops, no ".00". A fee that is shown says "fee".
+In-app screens keep normal copy. Email is not covered yet (open from F-065).
+**Trim, then let the PM pick:** for every part after the amount, ask what
+the user loses if it goes. A part they learn on tap, or an action the tap
+already does ("See why", "Tap for details"), is a trim candidate. Never
+trim in the work: offer up to two trimmed lines per push, as full copy
+marked `(new, needs approval)`, with what each drops and a pick. The PM
+decides. A trim that hides a fee or a cap, or turns an estimate into a
+promise, gets a `⏳ Check` for product or legal. A push already at amount
+plus event gets `—`, not a forced trim.
+Never trim the part that says the amount is partial ("Rest on Dec 16"):
+without it the user thinks money is missing. Say the rest by date, not by
+a second amount ("Rest on Dec 16", not "$2,500 more Dec 16").
+**Approved examples** (title / body):
+"Acme Corp / $1,250 paid early" · "Acme Corp / $10,000 paid early · Rest on
+Dec 16" · "Venmo / $480 arrives Dec 16 · Get it now" · "Venmo / $12,500
+arrives Dec 16 · Get $10,000 now" · "Check deposit / $275 credited · Rest
+Dec 18" · "Check deposit / $600 not accepted" · "Ryze balance / -$41.20,
+check returned". Dropping the fee from a push still needs legal to confirm.
+**Check:** for each push, the title names only the sender, the body
+starts with the amount, and no word can go without breaking the line.
+A conversational push ("Your check is approved / $180.00 was credited to
+your account.") is a major `issue`; a single extra word is minor. The
+answer shows pushes in the push table in
+[report-format](report-format.md): title one line, body up to 4 lines.
+
+**Gate:** G1, G2. **Items:** WORD-06, SURF-01. **From:** F-065.

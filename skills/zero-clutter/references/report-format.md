@@ -68,6 +68,32 @@ A promise an option makes becomes a `⏳ Check` row. Example (`copy` mode):
 | ✅ Keep | "Add $100" names the action · one field, one job |
 | 👉 Next | Pick A or B; product confirms the $100 isn't locked |
 
+### Push notifications (HR-39)
+
+When the copy is push notifications, whether the PM asks to generate,
+review, gate or rewrite them, the push table replaces the copy read table.
+One row per push, laid out the way iOS shows it: a bold title on one line
+and a regular body of up to 4 lines. The icon and time come from iOS and are
+not copy, and the subtitle stays out until Ryze uses one. `Now` quotes the
+current push as `Title / Body`, or `—` when generating. `📌 Title` and
+`📝 Body` are the HR-39 headline version; Trim A and Trim B are shorter
+bodies, `—` when there is nothing left to cut. Every new line is `(new,
+needs approval)`, said once under the table rather than in each cell. A
+title that won't fit one line on the smallest iPhone (about 30
+characters), or a body past 4 lines, is a `🔧 Fix` row. A trim that hides a
+fee or a cap, or turns an estimate into a promise, is a `⏳ Check` row.
+
+| # | 📲 Case | Now | 📌 Title | 📝 Body | 🔽 Trim A | 🔽 Trim B | 📉 Drops | 👉 Pick |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | Pending, instant offer | Venmo / $480 from Venmo arrives Dec 16. Get it today for $7.20 | Venmo | $480 arrives Dec 16 · Today for $7.20 fee | $480 arrives Dec 16 · Get it now | $480 arrives Dec 16 | A: fee amount · B: the offer | A, if legal clears the fee showing on tap |
+| 2 | Paid early, split | Acme Corp / $10,000 from Acme Corp is here. Paid early. $2,500 more on Dec 16 | Acme Corp | $10,000 paid early · Rest on Dec 16 | — | — | — | Body: the rest is never trimmed (HR-39) |
+| 3 | Returned | Check deposit / Your check was returned. $240.00 was reversed from your account. | Check deposit | $240 removed · Check returned | $240 check returned | $240 removed | A: that the money left · B: why | Body: "removed" alone hides why, "returned" alone hides that it's gone |
+
+All titles, bodies and trims are (new, needs approval); the PM picks.
+
+After the table, offer the lock screen mock: the picks rendered as iOS
+pushes, title bold on one line, body up to 4 lines.
+
 ### Scan emoji
 
 Use these exact symbols (colour by default; never ones that need U+FE0F).
@@ -81,6 +107,7 @@ Use these exact symbols (colour by default; never ones that need U+FE0F).
 | Keep / Next | ✅ 👉 | `✅ Keep` · `👉 Next` |
 | Copy read headers | 📖 🎯 👀 ✅ ❓ | `📖 Copy` · `🎯 Verdict` · `👀 User reads it as` · `✅ Clear` · `❓ Left open` |
 | Copy verdict | 😕 🙂 | `😕 Confusing` · `🙂 Clear` |
+| Push headers | 📲 📌 📝 🔽 📉 👉 | `📲 Case` · `📌 Title` · `📝 Body` · `🔽 Trim A` · `🔽 Trim B` · `📉 Drops` · `👉 Pick` |
 
 ### Kinds
 
